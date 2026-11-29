@@ -65,9 +65,6 @@ The signup or login page and a sample post. Delete this section if you did not t
 
 ![Signup and sample post](images/10-signup-post.png)
 
-## Errors and troubleshooting (optional)
-
-Screenshots of any error messages you met, and what you did about them.
 
 ---
 
@@ -95,7 +92,7 @@ Screenshots of any error messages you met, and what you did about them.
 
 ## Clean up
 
-- [ ] EC2 instance terminated and `aws-database-options-security-group` deleted.
-- [ ] RDS instance `aws-dbo-sql` and Aurora cluster `aws-dbo-aurora` deleted.
-- [ ] S3 bucket emptied and deleted.
-- [ ] DynamoDB table `posts` deleted.
+- [x] EC2 instance terminated and `aws-database-options-security-group` deleted.
+- [x] RDS instance `aws-dbo-sql` and Aurora cluster `aws-dbo-aurora` deleted.
+- [x] S3 bucket emptied and deleted.
+- [x] DynamoDB table `posts` deleted.
