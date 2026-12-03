@@ -28,4 +28,4 @@
 ![web-sg with no outbound rules, curl still works](images/08-sg-stateful-proof.png)
 
 ## Clean-Up Confirmation
-- [ ] `web-ec2`, `tester-ec2`, `custom-nacl`, `web-sg`, `tester-sg`, `nacl-igw`, and `nacl-vpc` deleted.
+- [x] `web-ec2`, `tester-ec2`, `custom-nacl`, `web-sg`, `tester-sg`, `nacl-igw`, and `nacl-vpc` deleted.
