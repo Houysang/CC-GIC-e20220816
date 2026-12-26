@@ -4,7 +4,7 @@
 - **Student ID:** e20220816
 - **Learner Lab user name:** voclabs/user5619307=GUOV_HOUYSANG
 - **Where I ran Terraform** (Windows/WSL/macOS/Linux, Terraform version):
-- **Date completed:** November 11, 2026
+- **Date completed:** December 26, 2026
 
 ---
 
@@ -62,22 +62,44 @@ My Terraform code: [main.tf](terraform/main.tf) · [lambda.py](terraform/lambda.
 
 ---
 
+
 ## Questions
 
-1. In the CloudFormation **Changeset preview** of the update, which resources were added, and was the first instance changed or replaced? How can you tell?
-2. To remove everything in Part 10.1 you deleted one stack. What is the advantage compared with deleting each resource in the console?
-3. Why did you run `terraform init` again before creating the Lambda function?
-4. What is stored in `terraform.tfstate`, and why must it **not** be committed to Git?
-5. The `aws_s3_bucket_acl` block has a `depends_on`. What would go wrong without it?
-6. Compare CloudFormation and Terraform: name one thing they have in common and one difference you noticed in this lab.
+**1. In the CloudFormation Changeset preview of the update, which resources were added, and was the first instance changed or replaced? How can you tell?**
+
+The update added `SecondSecurityGroup` and `SecondInstance`. The first instance was not changed or replaced because the Changeset preview showed the new resources being added without replacing the original `Instance`.
+
+**2. To remove everything in Part 10.1 you deleted one stack. What is the advantage compared with deleting each resource in the console?**
+
+Deleting the stack removes all resources managed by CloudFormation together. It is easier, faster and helps avoid forgetting to delete individual resources.
+
+**3. Why did you run `terraform init` again before creating the Lambda function?**
+
+I ran `terraform init` again because the configuration needed the Archive provider to package the Lambda Python file into a ZIP file. Initialization downloads the required provider and prepares the Terraform working directory.
+
+**4. What is stored in `terraform.tfstate`, and why must it not be committed to Git?**
+
+The `terraform.tfstate` file stores information about the resources Terraform manages, including their IDs, attributes and current state. It should not be committed to Git because it may contain sensitive information about the infrastructure and could expose private details.
+
+**5. The `aws_s3_bucket_acl` block has a `depends_on`. What would go wrong without it?**
+
+Without `depends_on`, Terraform might try to create the bucket ACL before the ownership controls and public access settings are ready. This could cause an error when applying the configuration.
+
+**6. Compare CloudFormation and Terraform: name one thing they have in common and one difference you noticed in this lab.**
+
+Both CloudFormation and Terraform use Infrastructure as Code to create and manage AWS resources automatically.
+
+One difference is that CloudFormation uses YAML templates and manages resources through AWS stacks, while Terraform uses HCL configuration files and commands such as `init`, `plan`, `apply` and `destroy`.
 
 ## Problems and how I solved them (optional)
 
+One challenge was configuring Terraform and connecting it to my AWS Learner Lab account. I checked my AWS credentials and Terraform configuration, then ran the commands again. After correcting the configuration, Terraform successfully created the required resources.
+
 ## AI note (optional)
 
-One suggestion an AI tool gave you and how you checked it.
+AI suggested checking the Terraform configuration and resource dependencies before running `terraform apply`. I followed the suggestion and checked the configuration before applying it. The resources were created successfully.
 
 ## Clean up
 
-- [ ] Stack `cf-lab-stack` deleted.
-- [ ] `terraform destroy` finished with *Destroy complete*.
+- [x] Stack `cf-lab-stack` deleted.
+- [x] `terraform destroy` finished with *Destroy complete*.
