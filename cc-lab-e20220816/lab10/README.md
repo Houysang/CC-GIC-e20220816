@@ -3,7 +3,7 @@
 - **Student name:** GUOV Houysang
 - **Student ID:** e20220816
 - **Learner Lab user name:** voclabs/user5619307=GUOV_HOUYSANG
-- **Where I ran Terraform** (Windows/WSL/macOS/Linux, Terraform version):
+- **Where I ran Terraform** (Windows/WSL/macOS/Linux, Terraform version): Linux (AWS CloudShell), Terraform v1.9.8
 - **Date completed:** December 26, 2026
 
 ---
