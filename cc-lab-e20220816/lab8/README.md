@@ -2,7 +2,7 @@
 
 - **Student name:** GUOV Houysang
 - **Student ID:** e20220816
-- **Date completed:** December 5, 2026
+- **Date completed:** December 26, 2026
 - **Public estimate link:** https://calculator.aws/#/estimate?id=208f155162122f2886aa0e92b67ba022105cef1f
 - **CSV export:** [estimate.csv](estimate.csv)
 
