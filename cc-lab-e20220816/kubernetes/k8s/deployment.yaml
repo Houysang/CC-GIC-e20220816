@@ -1,0 +1,51 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tickets-web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: tickets-web
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: tickets-web
+    spec:
+      containers:
+        - name: tickets-web
+          image: REPLACE_WITH_ECR_URI/tickets-web:v2
+          ports:
+            - containerPort: 8080
+          env:
+            - name: TEAM_CODE
+              value: "CHANGE_ME"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tickets-web
+spec:
+  type: LoadBalancer
+  selector:
+    app: tickets-web
+  ports:
+    - port: 8080
+      targetPort: 8080
+      protocol: TCP
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tickets-web
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: tickets-web
